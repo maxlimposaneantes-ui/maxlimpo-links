@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catálogo | MAXLIMPO</title>
-<meta name="description" content="Catálogo de produtos MAXLIMPO: água sanitária, amaciante, detergente, sabão líquido, limpador perfumado, multiuso e shampoo automotivo.">
+<meta name="description" content="Catálogo de produtos MAXLIMPO: água sanitária, amaciante, detergente, sabão líquido, limpador perfumado, multiuso, shampoo automotivo (desincrustante, neutro e alcalino), venda a granel e revenda de marcas parceiras.">
 <link rel="icon" href="logo-recortado.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,8 +31,8 @@
   .sub{color:var(--suave);font-size:.92rem;margin-top:2px}
 
   .filtros{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--borda);margin-top:14px}
-  .filtros div{max-width:960px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
-  .filtros div::-webkit-scrollbar{display:none}
+  .filtros div{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px 16px}
+  @media(max-width:700px){.filtros div{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:12px}.filtros div::-webkit-scrollbar{display:block;height:5px}.filtros div::-webkit-scrollbar-thumb{background:var(--azul-claro);border-radius:9px}.chip{scroll-snap-align:center}.filtros{-webkit-mask-image:none}}
   .chip{flex:none;border:2px solid var(--azul-claro);background:#fff;color:var(--azul-esc);font:800 italic .88rem "Open Sans",sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;transition:.15s}
   .chip:hover{border-color:var(--azul)}
   .chip.ativo{background:linear-gradient(135deg,var(--azul),var(--azul-esc));border-color:transparent;color:#fff}
@@ -47,6 +47,11 @@
   .card{min-width:0;background:#fff;border:1px solid var(--borda);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 10px rgba(28,95,181,.1);transition:transform .15s,box-shadow .15s}
   .card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(28,95,181,.2)}
   .foto{all:unset;cursor:zoom-in;display:flex;align-items:center;justify-content:center;height:230px;background:linear-gradient(180deg,#f4f9fd,#e9f2fa);padding:8px}
+  .foto{position:relative;overflow:hidden;box-sizing:border-box;width:100%;flex:none}
+  .foto::before{content:"";position:absolute;inset:-24px;background:var(--bg) center/cover no-repeat;filter:blur(20px) saturate(1.15);opacity:.6}
+  .foto img{position:relative}
+  .foto img.banner{width:100%;height:100%;object-fit:cover;box-shadow:none;border-radius:0}
+  .foto:has(img.banner){padding:0}
   .foto:focus-visible{outline:3px solid var(--azul)}
   .foto img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 3px 8px rgba(0,0,0,.18)}
   .info{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -72,6 +77,10 @@
   .rcard .marcas span{background:var(--azul-claro);color:var(--azul-esc);font-weight:800;font-size:.72rem;padding:2px 9px;border-radius:999px}
   .rcard ul{padding-left:18px;font-size:.88rem;line-height:1.5}
   .aviso{background:#fff;border:2px dashed var(--verde);border-radius:16px;padding:12px 16px;font-size:.9rem;margin-bottom:14px}
+  .uso{font-size:.8rem;line-height:1.35;color:var(--suave)}
+  .granelbox{background:#fff;border:2px dashed var(--verde);border-radius:18px;padding:16px 18px}
+  .granelbox ol{margin:8px 0 0;padding-left:20px;font-size:.92rem;line-height:1.6}
+  .kits{display:grid;gap:2px;margin-top:12px;max-width:420px}
   .rodape{text-align:center;color:var(--suave);font-size:.8rem;margin-top:34px;padding:0 16px}
 
   /* visualizador do rótulo completo */
@@ -92,7 +101,7 @@
 
 <div class="filtros"><div id="filtros" role="tablist" aria-label="Categorias"></div></div>
 <main id="catalogo"></main>
-<p class="rodape">Imagens ilustrativas. Preços de novembro/2026, sujeitos a alteração sem aviso prévio. Valores em reais (R$) por embalagem; a venda a granel é por litro. Venda a granel: traga seu frasco limpo, com tampa e em perfeitas condições.</p>
+<p class="rodape">Imagens ilustrativas. Preços de novembro/2026, sujeitos a alteração sem aviso prévio. Valores em reais (R$) por embalagem; a venda a granel é por litro. Venda a granel: traga seu frasco limpo, com tampa e em perfeitas condições. Empresas: condições especiais com nosso time comercial, WhatsApp (65) 99950-3361. Max Limpo Produtos de Limpeza LTDA · CNPJ 68.155.184/0001-00 · Rua Padre Cassimiro, 838, Cáceres/MT.</p>
 
 <dialog id="lb"><div class="lb"><img id="lbImg" alt=""><button id="lbFechar" type="button">Fechar</button></div></dialog>
 
@@ -102,34 +111,37 @@
   const MOSTRAR_PEDIDO = false;     // true mostra o botão "Pedir no WhatsApp" em cada produto
   const IMG = "assets/produtos/";   // pasta com as imagens geradas
 
-  // Preços de novembro/2026 (Apresentação Comercial V3). v = volume, p = preço, c = código
+  // Preços de novembro/2026 (Apresentação Comercial V11). v = volume, p = preço, c = código
   const AGUA  = {precos:[{v:"1 L",p:"4,50",c:"00503"},{v:"5 L",p:"15,00",c:"00498"}], granel:{p:"2,00",c:"00500"}};
   const AMAC  = {precos:[{v:"2 L",p:"12,90",c:"00444"},{v:"5 L",p:"29,90",c:"00445"}], granel:{p:"4,90",c:"00443"}};
   const DET   = {precos:[{v:"500 mL",p:"2,60",c:"00485"},{v:"2 L",p:"10,90",c:"00629"},{v:"5 L",p:"25,90",c:"00484"}], granel:{p:"3,50",c:"00482"}};
   const SABAO = {precos:[{v:"2 L",p:"17,90",c:"00447"},{v:"5 L",p:"39,90",c:"00448"}], granel:{p:"6,50",c:"00446"}};
   const LIMP  = {precos:[{v:"1 L",p:"7,20",c:"00504"},{v:"5 L",p:"29,90",c:"00501"}], granel:{p:"3,90",c:"00506"}};
   const MULTI = {precos:[{v:"500 mL",p:"5,90",c:"00507"},{v:"2 L",p:"14,90",c:"00630"},{v:"5 L",p:"31,90",c:"00502"}], granel:{p:"5,20",c:"00508"}};
-  const SH_D  = {precos:[{v:"20 L",p:"280,00",c:"00343"}], granel:{p:"11,50",c:"00344"}};
-  const SH_N  = {precos:[{v:"20 L",p:"230,00",c:"00347"}], granel:{p:"10,00",c:"00345"}};
+  const SH_D  = {precos:[{v:"2 L",p:"30,00",c:"65006"},{v:"5 L",p:"69,50",c:"65005"},{v:"20 L",p:"280,00",c:"00343"}], granel:{p:"11,50",c:"00344"}};
+  const SH_N  = {precos:[{v:"2 L",p:"27,00",c:"65007"},{v:"5 L",p:"62,00",c:"65008"},{v:"20 L",p:"230,00",c:"00347"}], granel:{p:"10,00",c:"00345"}};
+  const SH_A  = {precos:[{v:"2 L",p:"30,00",c:"65013"},{v:"5 L",p:"69,50",c:"65014"},{v:"20 L",p:"280,00",c:"65015"}], granel:{p:"11,50",c:"65010"}};
 
   // img: prefixo do arquivo em assets/produtos (gera -frente.webp e -rotulo.webp)
   const CATEGORIAS = [
-    {nome:"Água Sanitária", desc:"Alvejante e desinfetante, com 2,0 a 2,5% de cloro ativo.", itens:[
+    {nome:"Água Sanitária", desc:"Alvejante e desinfetante, com 2,0 a 2,5% de cloro ativo. Alveja roupas e remove manchas, desinfeta banheiros e ralos, limpa e desinfeta superfícies.", itens:[
       {nome:"Água Sanitária", img:"agua-sanitaria_agua-sanitaria-1lt", ...AGUA}]},
-    {nome:"Amaciante", desc:"Roupas mais macias, perfumadas e confortáveis.", itens:[
+    {nome:"Amaciante", desc:"Roupas mais macias, perfumadas e confortáveis. Perfume suave e duradouro, reduz o atrito e a estática e facilita passar.", itens:[
       {nome:"Amaciante Floral", img:"amaciante_amaciante-floral-2lt", ...AMAC},
       {nome:"Amaciante Talco",  img:"amaciante_amaciante-talco-2lt",  ...AMAC}]},
-    {nome:"Detergente", desc:"Alta espuma e poder desengordurante.", itens:[
+    {nome:"Detergente", desc:"Alta espuma e poder desengordurante. Remove gordura, fragrância duradoura. Contém tensoativo biodegradável.", itens:[
       {nome:"Detergente Maçã", img:"detergente_detergente-maca-2-lt", ...DET}]},
-    {nome:"Lava Roupas", desc:"Sabão líquido que cuida das fibras e das cores. Perfume de longa duração.", itens:[
+    {nome:"Lava Roupas", desc:"Sabão líquido que cuida das fibras e das cores. Perfume de longa duração. Limpeza profunda, remove manchas e protege as roupas. Uso geral: roupas brancas e coloridas, algodão, sintéticos e tecidos delicados.", itens:[
       {nome:"Sabão Líquido Floral", img:"lava-roupa_sabao-floral-5l-r", ...SABAO}]},
-    {nome:"Limpador Perfumado", desc:"Limpeza diária com perfume de longa duração. Uso geral.", itens:[
-      {nome:"Limpador Lavanda", img:"limpador-perfumado_limpador-lavanda", ...LIMP}]},
-    {nome:"Multiuso", desc:"Limpeza diária completa. Limpa, perfuma e dá brilho. Pronto para uso, sem diluir.", itens:[
+    {nome:"Limpador Perfumado", desc:"Limpeza diária com perfume de longa duração. Uso geral: pisos, superfícies e azulejos. Pronto para uso, sem diluir.", itens:[
+      {nome:"Limpador Lavanda", img:"limpador-perfumado_limpador-lavanda", card:"limpador-perfumado_limpador-lavanda-card", ...LIMP},
+      {nome:"Limpador Bamboo",  img:"limpador-perfumado_limpador-bamboo",  card:"limpador-perfumado_limpador-bamboo-card", ...LIMP}]},
+    {nome:"Multiuso", desc:"Limpeza diária completa. Limpa, perfuma e dá brilho. Pronto para uso, sem diluir. Contém tensoativo biodegradável.", itens:[
       {nome:"Multiuso Cítrico", img:"multiuso_citrico", ...MULTI}]},
-    {nome:"Shampoo Automotivo", desc:"Limpeza profunda, brilho e proteção. Diluição sugerida 1/100: rende muito.", itens:[
-      {nome:"Shampoo Automotivo Desincrustante", img:"shampo-automotivo_acido-20-l", ...SH_D},
-      {nome:"Shampoo Automotivo Neutro",         img:"shampo-automotivo_neutro",     ...SH_N}]}
+    {nome:"Shampoo Automotivo", desc:"Limpeza profunda, brilho e proteção. Diluição sugerida 1/100: rende muito. Contém tensoativo biodegradável.", itens:[
+      {nome:"Shampoo Automotivo Desincrustante", img:"shampo-automotivo_acido-20-l", banner:true, card:"shampo-automotivo_desincrustante-card", ...SH_D, uso:"Descontaminação mineral: remove manchas leves de água dura e marcas de chuva ácida, limpa rodas e pinças com pó de pastilha de freio e revitaliza vitrificados saturados por minerais. Aplique com a superfície fria, na sombra, e enxágue abundantemente."},
+      {nome:"Shampoo Automotivo Neutro",         img:"shampo-automotivo_neutro",     banner:true, card:"shampo-automotivo_neutro-card", ...SH_N, uso:"Manutenção segura e lubrificação: para lavagens frequentes, veículos com cera, selante ou vitrificação, motos e superfícies delicadas. A lubrificação do tensoativo protege contra micro-riscos na esfregação."},
+      {nome:"Shampoo Automotivo Alcalino",       img:"shampo-automotivo_alcalino",   banner:true, card:"shampo-automotivo_alcalino", ...SH_A, uso:"Pré-lavagem pesada e desengraxe: pré-lavagem (snow foam ou pulverização) de veículos muito sujos, soltando barro, fuligem, insetos e óleo; caixas de roda, pneus, chassi, motor e frotas pesadas/agrícolas; prepara a superfície antes de polir ou aplicar nova cera/vitrificador."}]}
   ];
 
   // Revenda de marcas parceiras (sem preço: o consultor informa na hora, com a disponibilidade)
@@ -157,11 +169,12 @@
       <p class="desc">${c.desc}</p>
       <div class="grade">${c.itens.map(p => `
         <article class="card">
-          <button class="foto" type="button" data-full="${IMG}${p.img}-rotulo.webp" data-alt="Rótulo ${p.nome}" aria-label="Ver rótulo completo: ${p.nome}">
-            <img src="${IMG}${p.img}-frente.webp" alt="${p.nome}" loading="lazy">
+          <button class="foto" type="button" style="--bg:url('${IMG}${p.card || p.img}-frente.webp')" data-full="${IMG}${p.img}-rotulo.webp" data-alt="Rótulo ${p.nome}" aria-label="Ver rótulo completo: ${p.nome}">
+            <img src="${IMG}${p.card || p.img}-frente.webp" alt="${p.nome}" loading="lazy"${p.banner ? ' class="banner"' : ""}>
           </button>
           <div class="info">
             <h3 class="nome">${p.nome}</h3>
+            ${p.uso ? `<p class="uso">${p.uso}</p>` : ""}
             <div class="precos">
               ${p.precos.map(x => `<div class="linha"><span>${x.v}<small>cód. ${x.c}</small></span><b>${R(x.p)}</b></div>`).join("")}
               <div class="linha granel"><span>A granel, por litro<small>cód. ${p.granel.c}</small></span><b>${R(p.granel.p)}</b></div>
@@ -172,10 +185,26 @@
       </div>
     </section>`).join("");
 
+  const KITS = [{n:"Kit Bombona 5 L Branca",p:"12,00",c:"00496"},{n:"Kit Bombona 2 L Branca",p:"7,00",c:"00497"}];
+  const secaoGranel = `
+    <section id="granel">
+      <h2>Venda a granel</h2>
+      <div class="granelbox">
+        <p><b>Traga seu frasco e leve só o que precisa.</b> Todas as linhas próprias têm preço por litro, para você economizar e reduzir embalagens.</p>
+        <ol>
+          <li>Traga a embalagem limpa, com tampa e em perfeitas condições de uso</li>
+          <li>Escolha o produto e a quantidade que precisa</li>
+          <li>Pague apenas pelos litros que levar</li>
+        </ol>
+        <p style="margin-top:12px"><b>Sem frasco?</b> Embalagens MaxLimpo para venda a granel:</p>
+        <div class="kits">${KITS.map(k => `<div class="linha"><span>${k.n}<small>cód. ${k.c}</small></span><b>${R(k.p)}</b></div>`).join("")}</div>
+      </div>
+    </section>`;
+
   const secaoRevenda = `
     <section id="revenda">
       <h2>Revenda de marcas parceiras</h2>
-      <p class="aviso">Além da nossa linha, revendemos mais de 100 itens de marcas parceiras. Os preços e a disponibilidade são informados na hora pelo nosso time comercial. Se o item não estiver na lista, pergunte: podemos consultar.</p>
+      <p class="aviso">Além da nossa linha, revendemos mais de 100 itens de marcas parceiras. Os preços e a disponibilidade são informados na hora pelo nosso time comercial. Se o item não estiver na lista, pergunte: podemos consultar. Marcas que revendemos: Barbarex, Duratto, Premisse, Deoline, Penipel, Fiory, Cor &amp; Lar, Shangrilla, Powermaid, Velox e Invoq.</p>
       <div class="revenda">${REVENDA.map(g => `
         <article class="rcard">
           <h3>${g.t}</h3>
@@ -185,17 +214,19 @@
       </div>
     </section>`;
 
-  document.getElementById("catalogo").innerHTML = secoesProprias + secaoRevenda;
+  document.getElementById("catalogo").innerHTML = secoesProprias + secaoGranel + secaoRevenda;
 
   const filtros = document.getElementById("filtros");
   filtros.innerHTML = `<button class="chip ativo" data-alvo="">Todos</button>` +
     CATEGORIAS.map(c => `<button class="chip" data-alvo="${slug(c.nome)}">${c.nome}</button>`).join("") +
+    `<button class="chip" data-alvo="granel">Venda a granel</button>` +
     `<button class="chip" data-alvo="revenda">Revenda de marcas</button>`;
   filtros.addEventListener("click", e => {
     const b = e.target.closest(".chip"); if (!b) return;
     filtros.querySelectorAll(".chip").forEach(x => x.classList.toggle("ativo", x === b));
     const alvo = b.dataset.alvo;
     document.querySelectorAll("main section").forEach(s => s.style.display = (!alvo || s.id === alvo) ? "" : "none");
+    b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
     window.scrollTo({top:0,behavior:"smooth"});
   });
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAXLIMPO | Links</title>
-<meta name="description" content="Fale com a MAXLIMPO: loja virtual, WhatsApp, Instagram, e-mail e mais.">
+<meta name="description" content="MAXLIMPO, indústria e comércio de produtos de limpeza em Cáceres/MT: linha própria, venda a granel, revenda de marcas parceiras, WhatsApp, endereço e atendimento a empresas.">
 <link rel="icon" href="logo-recortado.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,8 +42,8 @@
   .grupo .desc{font-size:.88rem;color:var(--suave);margin:-6px 4px 12px}
   .links{display:flex;flex-direction:column;gap:12px}
   .links.duas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .links.duas .btn{flex-direction:column;gap:6px;padding:14px 8px;border-radius:20px;font-size:.88rem;text-align:center}
-  .links.duas .btn .rot{padding:0}
+  .links.duas .btn{flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px;border-radius:20px;font-size:.88rem;text-align:center}
+  .links.duas .btn .rot{padding:0;flex:none;width:100%}
   .empresas{background:#fff;border:2px solid var(--azul-claro);border-radius:24px;padding:18px 16px 16px;box-shadow:0 6px 18px rgba(28,95,181,.12)}
   .empresas h2{margin-top:0}
   .btn{
@@ -78,6 +78,17 @@
   .dm-corpo p{max-width:46ch;font-size:.95rem;line-height:1.5;color:var(--txt)}
   .dm-btn{display:inline-block;text-decoration:none;color:#fff;font-weight:800;font-style:italic;font-size:1.02rem;padding:14px 26px;border-radius:999px;background:linear-gradient(135deg,#f58a00,#d86a00);box-shadow:0 4px 12px rgba(216,106,0,.35);transition:transform .15s,filter .15s}
   .dm-btn:hover,.dm-btn:focus-visible{transform:translateY(-3px);filter:brightness(1.06);outline:none}
+  .quem{margin-top:26px;background:#fff;border:2px solid var(--azul-claro);border-radius:24px;padding:18px 18px 16px;box-shadow:0 6px 18px rgba(28,95,181,.12);text-align:left}
+  .quem .kick{font-weight:800;letter-spacing:.5px;text-transform:uppercase;font-size:.72rem;color:var(--verde-esc)}
+  .quem h2{font-style:italic;font-weight:800;font-size:1.25rem;color:var(--azul-esc);margin:2px 0 8px;text-wrap:balance}
+  .quem p{font-size:.92rem;line-height:1.5;color:var(--txt)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+  .stats div{background:linear-gradient(135deg,var(--azul),var(--azul-esc));color:#fff;border-radius:16px;padding:10px 6px;text-align:center;line-height:1.2}
+  .stats b{display:block;font-style:italic;font-weight:800;font-size:1.35rem}
+  .stats span{font-size:.72rem}
+  .reg{font-size:.85rem;color:var(--suave);border-top:1px dashed var(--azul-claro);padding-top:10px;margin-top:2px}
+  .endereco{margin-top:14px;padding:12px 16px;border-radius:18px;background:#fff;border:2px solid var(--azul-claro);text-align:center;display:flex;flex-direction:column;gap:2px;font-size:.92rem;color:var(--txt)}
+  .endereco strong{font-style:italic;font-weight:800;color:var(--azul-esc);margin-bottom:2px}
   footer{margin-top:26px;font-size:.8rem;color:var(--suave)}
 </style>
 </head>
@@ -90,18 +101,30 @@
     <h2 id="g1">Compre e fale conosco</h2>
     <aside class="granel" aria-label="Venda a granel">
       <strong>🧴 Vendemos a granel!</strong>
-      <span>Traga seu frasco e leve só o que precisa, com mais economia. Ligue ou chame no WhatsApp: (65) 3190-0277.</span>
+      <span>Traga seu frasco e leve só o que precisa, com mais economia. Todas as linhas próprias têm preço por litro. Ligue ou chame no WhatsApp: (65) 3190-0277.</span>
     </aside>
     <nav class="links" id="g-clientes" aria-label="Clientes"></nav>
   </section>
 
   <section class="grupo empresas" aria-labelledby="g2">
     <h2 id="g2">Venda para Empresas</h2>
-    <p class="desc">Condições especiais para condomínios, comércios, indústrias e prestadores de serviço.</p>
+    <p class="desc">Condições especiais para condomínios, comércios, indústrias e prestadores de serviço. Fale com o Joel, seu consultor MaxLimpo.</p>
     <nav class="links" id="g-empresas" aria-label="Empresas"></nav>
   </section>
 
   </div>
+
+  <section class="quem" aria-labelledby="qs-t">
+    <span class="kick">Indústria e comércio · Cáceres/MT</span>
+    <h2 id="qs-t">Fabricamos a linha que vendemos. E reunimos tudo o que você precisa.</h2>
+    <p>A MaxLimpo é uma indústria de produtos de limpeza que também atua como distribuidora. Você compra nossa linha própria, com qualidade e economia, e ainda completa o pedido com marcas parceiras de limpeza, higiene, papéis e utensílios, sem precisar de vários fornecedores.</p>
+    <div class="stats">
+      <div><b>9</b><span>linhas fabricadas pela MaxLimpo</span></div>
+      <div><b>+100</b><span>itens de revenda de marcas parceiras</span></div>
+      <div><b>100%</b><span>das linhas próprias com venda a granel</span></div>
+    </div>
+    <p class="reg"><strong>Empresa regularizada:</strong> Autorização de Funcionamento (AFE) da Anvisa e registro no CRQ-XVI, com responsável técnico registrado à frente da produção.</p>
+  </section>
 
   <section class="dm" aria-labelledby="dm-t">
     <div class="dm-topo">
@@ -117,13 +140,18 @@
   <section class="grupo" aria-labelledby="g3">
     <h2 id="g3">Informações e redes</h2>
     <nav class="links duas" id="g-info" aria-label="Informações"></nav>
+    <div class="endereco" aria-label="Endereço da loja e fábrica">
+      <strong>Loja e fábrica em Cáceres/MT</strong>
+      <span>Rua Padre Cassimiro, 838 · Maracanazinho</span>
+      <span>Em frente ao Ginásio Didi Profeta</span>
+    </div>
     <div class="horario" aria-label="Horário de funcionamento">
       <strong>Horário de funcionamento</strong>
       <span>Segunda a sexta: 7h30 às 18h</span>
       <span>Sábado: 7h30 às 11h30</span>
     </div>
   </section>
-  <footer>© <span id="ano"></span> MAXLIMPO · Todos os direitos reservados</footer>
+  <footer>© <span id="ano"></span> MAXLIMPO · Todos os direitos reservados<br>Max Limpo Produtos de Limpeza LTDA · CNPJ 68.155.184/0001-00</footer>
 </main>
 
 <script>
